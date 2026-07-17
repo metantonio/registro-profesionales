@@ -1,0 +1,620 @@
+/* ==========================================================================
+   Variables de Diseño & Reset
+   ========================================================================== */
+:root {
+    /* Colores */
+    --primary: #0d233a;       /* Azul petróleo oscuro */
+    --primary-light: #1b3d60; /* Azul petróleo medio */
+    --accent: #f39c12;        /* Oro / Ámbar cálido */
+    --accent-hover: #e67e22;  /* Naranja cálido */
+    --success: #2ecc71;       /* Verde éxito */
+    --error: #e74c3c;         /* Rojo error */
+    --text-main: #2c3e50;     /* Texto principal */
+    --text-muted: #7f8c8d;    /* Texto secundario */
+    --bg-app: #f4f7f9;        /* Fondo general */
+    --bg-card: rgba(255, 255, 255, 0.85); /* Vidrio esmerilado blanco */
+    --border-color: #dcdde1;  /* Bordes suaves */
+
+    /* Fuentes y Sombras */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 8px 16px rgba(13, 35, 58, 0.08);
+    --shadow-lg: 0 20px 40px rgba(13, 35, 58, 0.12);
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==========================================================================
+   Efectos de Fondo (Decorativos)
+   ========================================================================== */
+.app-container {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    margin: 40px 20px;
+    z-index: 1;
+}
+
+.bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.bg-glow-1 {
+    width: 400px;
+    height: 400px;
+    background-color: var(--primary);
+    top: -100px;
+    left: -100px;
+}
+
+.bg-glow-2 {
+    width: 300px;
+    height: 300px;
+    background-color: var(--accent);
+    bottom: -50px;
+    right: -50px;
+}
+
+/* ==========================================================================
+   Encabezado (Header)
+   ========================================================================== */
+.app-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.header-logo {
+    width: 72px;
+    height: 72px;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    transition: var(--transition);
+}
+
+.header-logo:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.app-header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+.app-header .subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.app-header .description {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   Contenedor Tarjeta (Card)
+   ========================================================================== */
+.form-card {
+    background-color: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+/* ==========================================================================
+   Secciones del Formulario
+   ========================================================================== */
+.form-section {
+    margin-bottom: 36px;
+    border-bottom: 1px solid rgba(13, 35, 58, 0.08);
+    padding-bottom: 28px;
+}
+
+.form-section:last-of-type {
+    margin-bottom: 24px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+}
+
+.col-span-2 {
+    grid-column: span 2;
+}
+
+/* ==========================================================================
+   Campos e Inputs
+   ========================================================================== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.optional-tag {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.form-group.required label::after {
+    content: " *";
+    color: var(--error);
+    margin-left: 4px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="url"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-family: var(--font-family);
+    color: var(--text-main);
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    transition: var(--transition);
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary-light);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(13, 35, 58, 0.1);
+}
+
+/* Inputs en grupo (Cédula de Identidad) */
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.id-prefix-select {
+    width: 70px;
+    flex-shrink: 0;
+    text-align: center;
+    font-weight: 600;
+    background-color: #f1f2f6;
+}
+
+/* Estilos específicos para inputs de tipo fecha */
+input[type="date"] {
+    min-height: 47px;
+}
+
+/* Textarea */
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* Estilos de Switch Toggle */
+.toggle-container {
+    padding: 10px 0;
+}
+
+.toggle-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(13, 35, 58, 0.03);
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1px dashed var(--border-color);
+}
+
+.toggle-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #dcdde1;
+    transition: .3s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    box-shadow: var(--shadow-sm);
+}
+
+input:checked + .slider {
+    background-color: var(--primary);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--primary);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Mensajes de error */
+.error-message {
+    font-size: 0.78rem;
+    color: var(--error);
+    margin-top: 4px;
+    display: none;
+    animation: slideDown 0.2s ease-out;
+}
+
+.form-group.has-error input,
+.form-group.has-error select,
+.form-group.has-error textarea {
+    border-color: var(--error) !important;
+    background-color: rgba(231, 76, 60, 0.02);
+}
+
+.form-group.has-error .error-message {
+    display: block;
+}
+
+/* ==========================================================================
+   Acciones y Botones
+   ========================================================================== */
+.form-actions {
+    margin-top: 10px;
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-secondary {
+    background-color: #f1f2f6;
+    color: var(--primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 15px;
+}
+
+.btn-secondary:hover {
+    background-color: #e1e2e6;
+    color: var(--primary-light);
+}
+
+/* Loader */
+.btn-loader {
+    width: 24px;
+    height: 24px;
+}
+
+.spinner {
+    animation: rotate 2s linear infinite;
+    width: 24px;
+    height: 24px;
+}
+
+.spinner .path {
+    stroke: #ffffff;
+    stroke-linecap: round;
+    animation: dash 1.5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Pantallas y Estados Especiales
+   ========================================================================== */
+/* Pantalla de Éxito */
+.success-screen {
+    text-align: center;
+    padding: 20px 10px;
+    animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.success-screen h2 {
+    color: var(--primary);
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+}
+
+.success-screen p {
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.success-screen .success-note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.success-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+}
+
+.success-checkmark {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: block;
+    stroke-width: 2;
+    stroke: var(--success);
+    stroke-miterlimit: 10;
+    box-shadow: inset 0px 0px 0px var(--success);
+    animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+}
+
+.success-checkmark-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+    stroke: var(--success);
+    fill: none;
+    animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.success-checkmark-check {
+    transform-origin: 50% 50%;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    stroke: var(--success);
+    animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+/* Aviso de Administrador */
+.admin-warning {
+    display: flex;
+    gap: 12px;
+    background-color: #fffaf0;
+    border-left: 4px solid var(--accent);
+    padding: 16px;
+    margin-top: 24px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.85rem;
+    color: #79520b;
+}
+
+.warning-icon {
+    font-size: 1.2rem;
+    line-height: 1.2;
+}
+
+.code-link {
+    background-color: rgba(243, 156, 18, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.app-footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.footer-privacy {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   Animaciones Keyframes
+   ========================================================================== */
+@keyframes stroke {
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes scale {
+    0%, 100% { transform: none; }
+    50% { transform: scale3d(1.1, 1.1, 1); }
+}
+
+@keyframes fill {
+    100% { box-shadow: inset 0px 0px 0px 40px rgba(46, 204, 113, 0.05); }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes rotate {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes dash {
+    0% {
+        stroke-dasharray: 1, 150;
+        stroke-dashoffset: 0;
+    }
+    50% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -35;
+    }
+    100% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -124;
+    }
+}
+
+/* ==========================================================================
+   Media Queries (Responsive)
+   ========================================================================== */
+@media (max-width: 600px) {
+    .form-card {
+        padding: 24px 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .col-span-2 {
+        grid-column: span 1;
+    }
+
+    .app-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .header-logo {
+        width: 60px;
+        height: 60px;
+    }
+}

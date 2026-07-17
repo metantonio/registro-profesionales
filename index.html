@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Profesionales | La Gente del Petróleo</title>
+    <meta name="description" content="Formulario de registro para profesionales venezolanos dentro y fuera del país, organizado por La Gente del Petróleo.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Decoración de fondo minimalista -->
+        <div class="bg-glow bg-glow-1"></div>
+        <div class="bg-glow bg-glow-2"></div>
+
+        <header class="app-header">
+            <div class="logo-container">
+                <!-- SVG Logo representativo: Una gota de petróleo abstracta entrelazada con conexiones humanas/líneas dinámicas -->
+                <svg class="header-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 90C72.0914 90 90 72.0914 90 50C90 35 70 10 50 10C30 10 10 35 10 50C10 72.0914 27.9086 90 50 90Z" fill="url(#petroleo-gradiente)" />
+                    <path d="M50 25C50 25 65 45 65 58C65 66.2843 58.2843 73 50 73C41.7157 73 35 66.2843 35 58C35 45 50 25 50 25Z" fill="url(#gold-gradiente)" opacity="0.85" />
+                    <!-- Conexiones / Redes -->
+                    <circle cx="50" cy="42" r="4" fill="#ffffff" />
+                    <circle cx="42" cy="56" r="3" fill="#ffffff" />
+                    <circle cx="58" cy="56" r="3" fill="#ffffff" />
+                    <line x1="50" y1="42" x2="42" y2="56" stroke="#ffffff" stroke-width="1.5" />
+                    <line x1="50" y1="42" x2="58" y2="56" stroke="#ffffff" stroke-width="1.5" />
+                    <line x1="42" y1="56" x2="58" y2="56" stroke="#ffffff" stroke-width="1.5" />
+                    <defs>
+                        <linearGradient id="petroleo-gradiente" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#0b1724" />
+                            <stop offset="1" stop-color="#1b3554" />
+                        </linearGradient>
+                        <linearGradient id="gold-gradiente" x1="35" y1="25" x2="65" y2="73" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#f39c12" />
+                            <stop offset="1" stop-color="#f1c40f" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1>La Gente del Petróleo</h1>
+            <p class="subtitle">Censo y Registro de Profesionales Venezolanos</p>
+            <p class="description">Una iniciativa para conectar, mapear y captar información básica de profesionales del sector y otras áreas, tanto dentro del territorio nacional como en el exterior.</p>
+        </header>
+
+        <main class="form-card">
+            <!-- Formulario de Registro -->
+            <form id="professional-form" novalidate>
+                
+                <!-- Sección 1: Datos Personales -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        Datos Personales
+                    </h2>
+                    
+                    <div class="form-grid">
+                        <!-- Primer Nombre -->
+                        <div class="form-group required">
+                            <label for="first-name">Primer Nombre</label>
+                            <input type="text" id="first-name" name="first-name" required placeholder="Ej. Juan">
+                            <span class="error-message" id="first-name-error">El primer nombre es requerido</span>
+                        </div>
+
+                        <!-- Segundo Nombre -->
+                        <div class="form-group">
+                            <label for="second-name">Segundo Nombre <span class="optional-tag">Opcional</span></label>
+                            <input type="text" id="second-name" name="second-name" placeholder="Ej. Antonio">
+                        </div>
+
+                        <!-- Primer Apellido -->
+                        <div class="form-group required">
+                            <label for="last-name">Primer Apellido</label>
+                            <input type="text" id="last-name" name="last-name" required placeholder="Ej. Pérez">
+                            <span class="error-message" id="last-name-error">El primer apellido es requerido</span>
+                        </div>
+
+                        <!-- Segundo Apellido -->
+                        <div class="form-group">
+                            <label for="second-last-name">Segundo Apellido <span class="optional-tag">Opcional</span></label>
+                            <input type="text" id="second-last-name" name="second-last-name" placeholder="Ej. Rodríguez">
+                        </div>
+
+                        <!-- Cédula de Identidad -->
+                        <div class="form-group col-span-2">
+                            <label for="national-id">Cédula de Identidad <span class="optional-tag">Opcional (Para venezolanos)</span></label>
+                            <div class="input-group">
+                                <select id="id-type" name="id-type" class="id-prefix-select">
+                                    <option value="V">V</option>
+                                    <option value="E">E</option>
+                                </select>
+                                <input type="text" id="national-id" name="national-id" placeholder="Ej. 12345678" inputmode="numeric" pattern="[0-9]*">
+                            </div>
+                            <span class="error-message" id="national-id-error">Ingrese una cédula válida (solo números)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección 2: Información Profesional -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                            <line x1="12" y1="11" x2="12" y2="17" />
+                            <line x1="9" y1="14" x2="15" y2="14" />
+                        </svg>
+                        Información Académica y Laboral
+                    </h2>
+
+                    <div class="form-grid">
+                        <!-- Profesión -->
+                        <div class="form-group required col-span-2">
+                            <label for="profession">Profesión / Especialidad</label>
+                            <input type="text" id="profession" name="profession" required placeholder="Ej. Ingeniero de Petróleo, Administrador, etc.">
+                            <span class="error-message" id="profession-error">La profesión es requerida</span>
+                        </div>
+
+                        <!-- Fecha de Graduación -->
+                        <div class="form-group required">
+                            <label for="grad-date">Fecha de Graduación</label>
+                            <input type="date" id="grad-date" name="grad-date" required>
+                            <span class="error-message" id="grad-date-error">La fecha de graduación es requerida</span>
+                        </div>
+
+                        <!-- LinkedIn URL -->
+                        <div class="form-group">
+                            <label for="linkedin">Perfil de LinkedIn <span class="optional-tag">Opcional</span></label>
+                            <input type="url" id="linkedin" name="linkedin" placeholder="Ej. https://linkedin.com/in/usuario">
+                            <span class="error-message" id="linkedin-error">Ingrese una URL de LinkedIn válida</span>
+                        </div>
+
+                        <!-- Si Ejerce Actualmente -->
+                        <div class="form-group col-span-2 toggle-container">
+                            <div class="toggle-wrapper">
+                                <span class="toggle-label">¿Ejerce actualmente su profesión? <span class="optional-tag">Opcional</span></span>
+                                <label class="switch">
+                                    <input type="checkbox" id="currently-practicing" name="currently-practicing" value="Sí">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección 3: Ubicación y Experiencia -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        Ubicación y Trayectoria
+                    </h2>
+
+                    <div class="form-grid">
+                        <!-- País de Residencia -->
+                        <div class="form-group">
+                            <label for="country">País de Residencia <span class="optional-tag">Opcional</span></label>
+                            <select id="country" name="country">
+                                <option value="" disabled selected>Seleccione un país</option>
+                                <!-- Se llenará dinámicamente con JavaScript -->
+                            </select>
+                        </div>
+
+                        <!-- Estado (Solo si es Venezuela) -->
+                        <div class="form-group" id="state-wrapper" style="display: none;">
+                            <label for="state">Estado de Residencia <span class="optional-tag">Opcional</span></label>
+                            <select id="state" name="state">
+                                <option value="" disabled selected>Seleccione un estado</option>
+                                <!-- Se llenará dinámicamente si el país es Venezuela -->
+                            </select>
+                        </div>
+
+                        <!-- Experiencia Laboral en Venezuela -->
+                        <div class="form-group col-span-2">
+                            <label for="experience">Experiencia Laboral en Venezuela <span class="optional-tag">Opcional</span></label>
+                            <textarea id="experience" name="experience" rows="4" placeholder="Breve resumen de cargos, empresas y años de servicio en Venezuela..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón de Envío -->
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="btn-primary">
+                        <span class="btn-text">Registrar Información</span>
+                        <div class="btn-loader" style="display: none;">
+                            <svg class="spinner" viewBox="0 0 50 50">
+                                <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Pantalla de Éxito (Oculta por defecto) -->
+            <div id="success-screen" class="success-screen" style="display: none;">
+                <div class="success-icon-wrapper">
+                    <svg class="success-checkmark" viewBox="0 0 52 52">
+                        <circle class="success-checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="success-checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+                <h2>¡Registro Completado!</h2>
+                <p>La información ha sido enviada de forma segura a la organización **La Gente del Petróleo**.</p>
+                <p class="success-note">Agradecemos tu valiosa contribución para fortalecer nuestra red de profesionales.</p>
+                <button id="reset-btn" class="btn-secondary">Registrar otro profesional</button>
+            </div>
+            
+            <!-- Aviso de Configuración Faltante (Solo visible para admins si el Access Key no está puesto) -->
+            <div id="admin-notice" class="admin-warning" style="display: none;">
+                <div class="warning-icon">⚠️</div>
+                <div class="warning-body">
+                    <strong>Atención Administrador:</strong> Falta configurar la clave de Web3Forms en el archivo <code class="code-link">app.js</code>. Los envíos fallarán hasta que completes este paso. Consulta el archivo <code class="code-link">README.md</code> para ver las instrucciones.
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 La Gente del Petróleo. Todos los derechos reservados.</p>
+            <p class="footer-privacy">Este formulario utiliza encriptación SSL para asegurar el envío seguro de sus datos personales directos.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
