@@ -26,6 +26,32 @@ Para que la aplicación envíe los datos de registro a su correo, debe configura
 
 ---
 
+## 💻 Pruebas Locales (Levantar Servidor)
+
+Dado que los navegadores modernos restringen ciertas funcionalidades de JavaScript (como peticiones Fetch) al abrir archivos directamente desde el sistema de archivos (`file:///`), se recomienda levantar un servidor web local para probar el proyecto.
+
+### Opción A: Usando Node.js
+Si tienes Node.js instalado, puedes usar `npx` (que viene incluido con Node) para levantar un servidor rápido sin instalar nada de manera permanente:
+```bash
+npx http-server -p 8080
+```
+Una vez ejecutado, abre tu navegador e ingresa a: **[http://localhost:8080](http://localhost:8080)**
+
+### Opción B: Usando Python
+Si tienes Python instalado, puedes abrir tu terminal en la carpeta del proyecto y ejecutar:
+
+* **En Python 3:**
+  ```bash
+  python -m http.server 8080
+  ```
+* **En Python 2 (versiones anteriores):**
+  ```bash
+  python -m SimpleHTTPServer 8080
+  ```
+Una vez ejecutado, abre tu navegador e ingresa a: **[http://localhost:8080](http://localhost:8080)**
+
+---
+
 ## 🚀 Cómo Publicar en GitHub Pages
 
 GitHub Pages permite alojar sitios web estáticos gratis directamente desde un repositorio. Siga estas instrucciones para publicar la app:
@@ -33,7 +59,7 @@ GitHub Pages permite alojar sitios web estáticos gratis directamente desde un r
 ### Paso 1: Crear el repositorio en GitHub
 1. Inicie sesión en su cuenta de [GitHub](https://github.com).
 2. Cree un nuevo repositorio público haciendo clic en **"New"** (o visite [github.com/new](https://github.com/new)).
-3. Nombre el repositorio como prefiera (ejemplo: `censo-profesionales` o `gente-petroleo`).
+3. Nombre el repositorio como prefiera (ejemplo: `registro-profesionales` o `gente-petroleo`).
 4. Deje las opciones de inicialización vacías (sin README, sin .gitignore) y haga clic en **"Create repository"**.
 
 ### Paso 2: Subir los archivos al repositorio
@@ -44,25 +70,26 @@ Si tiene Git instalado en su computadora:
    git init
    git add .
    git commit -m "Primer commit: Estructura del formulario y envío configurado"
-   git branch -M main
+   git branch -M master
    git remote add origin https://github.com/SU_USUARIO/NOMBRE_REPOSITORIO.git
-   git push -u origin main
+   git push -u origin master
    ```
 *(Reemplace `SU_USUARIO` y `NOMBRE_REPOSITORIO` con sus datos correspondientes).*
 
 **Alternativa (Sin usar consola):**
 1. En la página de su repositorio recién creado en GitHub, haga clic en el enlace **"uploading an existing file"**.
-2. Arrastre y suelte los archivos `index.html`, `style.css`, `app.js` y `README.md`.
+2. Arrastre y suelte los archivos `index.html`, `style.css`, `app.js`, `.nojekyll` y `README.md`.
 3. Haga clic en **"Commit changes"**.
 
-### Paso 3: Activar GitHub Pages
-1. Dentro de su repositorio en GitHub, vaya a la pestaña de **Settings** (Configuración) en la barra superior.
-2. En el menú de la izquierda, busque la sección **Pages** (dentro del apartado "Code and automation").
+### Paso 3: Activar GitHub Pages en Settings
+Para que el sitio sea visible al público en internet:
+1. Dentro de su repositorio en GitHub, vaya a la pestaña de **Settings** (Configuración) en la barra de navegación superior derecha (icono de engranaje).
+2. En el panel de menú lateral izquierdo, en el bloque **Code and automation**, haga clic en **Pages**.
 3. En la sección **Build and deployment**:
-   - En **Source**, asegúrese de que esté seleccionado **Deploy from a branch**.
-   - En **Branch**, seleccione la rama **`main`** (o `master`) y la carpeta **`/ (root)`**.
-4. Haga clic en **Save** (Guardar).
-5. Espere 1 o 2 minutos. Recargue la página y verá un mensaje en la parte superior que dice:
+   - En **Source**, asegúrese de que esté seleccionado **Deploy from a branch** en el menú desplegable.
+   - En **Branch** (Rama), elija la rama **`master`** (en lugar de *None*) y asegúrese de que la carpeta esté establecida en **`/ (root)`**.
+   - Haga clic en el botón **Save** (Guardar).
+4. Espere de 1 a 2 minutos. Recargue la página y verá un cartel verde arriba con su dirección web:
    > **Your site is live at:** `https://SU_USUARIO.github.io/NOMBRE_REPOSITORIO/`
 
 ---
