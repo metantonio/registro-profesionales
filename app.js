@@ -15,7 +15,7 @@
 // 2. Ingresa tu correo electrónico: correo@test.com
 // 3. Recibirás una clave en tu bandeja de entrada.
 // 4. Copia y pega esa clave entre las comillas a continuación:
-const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
+const WEB3FORMS_ACCESS_KEY = "3e1e92d7-840e-40b4-8d16-132fbc4ceb1a";
 
 // ==========================================================================
 // LISTAS DE DATOS (PAÍSES Y ESTADOS DE VENEZUELA)
@@ -48,11 +48,55 @@ const OTHER_COUNTRIES = [
 ].sort();
 
 const VENEZUELAN_STATES = [
-    "Amazonas", "Anzoátegui", "Apure", "Aragua", "Barinas", "Bolívar", "Carabobo", "Cojedes",
-    "Delta Amacuro", "Dependencias Federales", "Distrito Capital", "Falcón", "Guárico", "Lara",
-    "Mérida", "Miranda", "Monagas", "Nueva Esparta", "Portuguesa", "Sucre", "Táchira",
+    "Amazonas", "Anzoátegui", "Apure", "Aragua", "Barinas", "Bolívar", "Carabobo", "Cojedes", 
+    "Delta Amacuro", "Dependencias Federales", "Distrito Capital", "Falcón", "Guárico", "Lara", 
+    "Mérida", "Miranda", "Monagas", "Nueva Esparta", "Portuguesa", "Sucre", "Táchira", 
     "Trujillo", "Vargas (La Guaira)", "Yaracuy", "Zulia"
 ];
+
+const PROFESSIONS = {
+    "Ingenierías": [
+        "Ingeniería de Petróleo",
+        "Ingeniería de Gas",
+        "Ingeniería Química",
+        "Ingeniería Geológica",
+        "Ingeniería Geofísica",
+        "Ingeniería de Yacimientos",
+        "Ingeniería de Perforación",
+        "Ingeniería de Producción",
+        "Ingeniería Mecánica",
+        "Ingeniería Eléctrica",
+        "Ingeniería Industrial",
+        "Ingeniería de Mantenimiento",
+        "Ingeniería de Sistemas / Informática",
+        "Ingeniería Civil",
+        "Ingeniería Metalúrgica",
+        "Ingeniería Ambiental"
+    ],
+    "Licenciaturas": [
+        "Licenciatura en Geología",
+        "Licenciatura en Geofísica",
+        "Licenciatura en Química",
+        "Licenciatura en Administración de Empresas",
+        "Licenciatura en Contaduría Pública",
+        "Licenciatura en Recursos Humanos",
+        "Licenciatura en Relaciones Industriales",
+        "Licenciatura en Economía",
+        "Licenciatura en Derecho / Abogado",
+        "Licenciatura en Comunicación Social",
+        "Licenciatura en Seguridad, Higiene y Ambiente"
+    ],
+    "Técnicos Superiores (T.S.U.)": [
+        "T.S.U. en Hidrocarburos / Petróleo",
+        "T.S.U. en Química / Procesos Industriales",
+        "T.S.U. en Mantenimiento Industrial",
+        "T.S.U. en Instrumentación / Control",
+        "T.S.U. en Higiene y Seguridad Industrial"
+    ],
+    "Otras Áreas": [
+        "Otra profesión"
+    ]
+};
 
 // ==========================================================================
 // INICIALIZACIÓN Y EVENTOS
@@ -67,6 +111,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const adminNotice = document.getElementById("admin-notice");
     const resetBtn = document.getElementById("reset-btn");
     const submitBtn = document.getElementById("submit-btn");
+    
+    // Selectores para Profesiones
+    const professionSelect = document.getElementById("profession");
+    const otherProfessionWrapper = document.getElementById("other-profession-wrapper");
+    const otherProfessionInput = document.getElementById("other-profession");
 
     // Verificar si se ha configurado la clave de Web3Forms
     if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_ACCESS_KEY_HERE" || WEB3FORMS_ACCESS_KEY.trim() === "") {
@@ -76,6 +125,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Poblar dropdown de Países
     populateCountries(countrySelect);
+
+    // Poblar dropdown de Profesiones
+    populateProfessions(professionSelect);
+
+    // Escuchar cambio de Profesión
+    professionSelect.addEventListener("change", (e) => {
+        if (e.target.value === "Otra profesión") {
+            otherProfessionWrapper.style.display = "flex";
+            otherProfessionInput.focus();
+        } else {
+            otherProfessionWrapper.style.display = "none";
+            otherProfessionInput.value = "";
+            const group = otherProfessionInput.closest(".form-group");
+            if (group) group.classList.remove("has-error");
+        }
+    });
 
     // Escuchar cambio de País
     countrySelect.addEventListener("change", (e) => {
@@ -150,8 +215,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Asunto del correo estructurado de forma legible
         const fullName = `${formData.get("first-name")} ${formData.get("last-name")}`;
-        const profession = formData.get("profession");
-        data["subject"] = `Censo: ${fullName} - ${profession}`;
+        const selectedProfession = formData.get("profession");
+        const finalProfession = selectedProfession === "Otra profesión" ? (formData.get("other-profession") || "Otra") : selectedProfession;
+        data["subject"] = `Censo: ${fullName} - ${finalProfession}`;
         data["from_name"] = "Registro Gente del Petróleo";
 
         // Mapear campos en español limpio para el cuerpo del correo
@@ -160,7 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const ciVal = formData.get("national-id");
         data["Cédula de Identidad"] = ciVal ? `${formData.get("id-type")}-${ciVal}` : "No provista";
 
-        data["Profesión / Especialidad"] = profession;
+        data["Profesión / Especialidad"] = finalProfession;
         data["Fecha de Graduación"] = formatDate(formData.get("grad-date"));
 
         data["Perfil de LinkedIn"] = formData.get("linkedin") || "No provisto";
@@ -192,6 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 successScreen.style.display = "block";
                 form.reset();
                 stateWrapper.style.display = "none";
+                otherProfessionWrapper.style.display = "none";
             } else {
                 // Error reportado por el servidor
                 throw new Error(result.message || "Error al procesar el formulario.");
@@ -290,9 +357,15 @@ function validateForm(form) {
 
     // 4. Validar Profesión
     const profession = document.getElementById("profession");
-    if (!profession.value.trim()) {
+    if (!profession.value) {
         showFieldError(profession, "La profesión es obligatoria");
         isValid = false;
+    } else if (profession.value === "Otra profesión") {
+        const otherProfession = document.getElementById("other-profession");
+        if (!otherProfession.value.trim()) {
+            showFieldError(otherProfession, "Por favor especifique su profesión");
+            isValid = false;
+        }
     }
 
     // 5. Validar Fecha de Graduación
@@ -378,4 +451,23 @@ function formatDate(dateString) {
         return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
     return dateString;
+}
+
+/**
+ * Llena el select de profesiones agrupándolas en optgroups
+ */
+function populateProfessions(selectElement) {
+    for (const [category, list] of Object.entries(PROFESSIONS)) {
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = category;
+        
+        list.forEach(prof => {
+            const opt = document.createElement("option");
+            opt.value = prof;
+            opt.textContent = prof;
+            optgroup.appendChild(opt);
+        });
+        
+        selectElement.appendChild(optgroup);
+    }
 }

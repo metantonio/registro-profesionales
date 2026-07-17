@@ -119,8 +119,18 @@
                         <!-- Profesión -->
                         <div class="form-group required col-span-2">
                             <label for="profession">Profesión / Especialidad</label>
-                            <input type="text" id="profession" name="profession" required placeholder="Ej. Ingeniero de Petróleo, Administrador, etc.">
+                            <select id="profession" name="profession" required>
+                                <option value="" disabled selected>Seleccione su profesión</option>
+                                <!-- Se llenará dinámicamente con JavaScript -->
+                            </select>
                             <span class="error-message" id="profession-error">La profesión es requerida</span>
+                        </div>
+
+                        <!-- Otra Profesión (Oculto por defecto) -->
+                        <div class="form-group col-span-2" id="other-profession-wrapper" style="display: none;">
+                            <label for="other-profession">Especifique su Profesión</label>
+                            <input type="text" id="other-profession" name="other-profession" placeholder="Ej. Licenciado en Física, Geodesta, etc.">
+                            <span class="error-message" id="other-profession-error">Por favor especifique su profesión</span>
                         </div>
 
                         <!-- Fecha de Graduación -->
